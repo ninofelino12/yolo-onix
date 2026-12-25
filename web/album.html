@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Album - YOLO Inventory</title>
+  <link rel="stylesheet" href="/web/css/pico.min.css">
+  <link rel="stylesheet" href="/web/css/app.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><strong>YOLO Inventory</strong></li></ul>
+      <ul>
+        <li><a href="/camera">Camera</a></li>
+        <li><a href="/album" aria-current="page">Album</a></li>
+        <li><a href="/label">Label</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Album</h1>
+    <p id="status" class="status" role="status"></p>
+    <div id="grid" class="grid"></div>
+
+    <article id="detail" hidden>
+      <div class="detail-head">
+        <h2 id="detail-title">Detail Foto</h2>
+        <button id="close-detail" type="button" class="secondary outline">Tutup</button>
+      </div>
+      <p id="detail-meta"></p>
+      <div class="detail-grid">
+        <div class="preview-wrap">
+          <img id="detail-img" alt="Foto">
+          <canvas id="detail-overlay"></canvas>
+        </div>
+        <div id="detail-objects" class="objects"></div>
+      </div>
+      <div class="actions">
+        <button id="delete-image" type="button" class="secondary">Hapus Foto</button>
+      </div>
+    </article>
+  </main>
+
+  <script src="/web/js/common.js"></script>
+  <script src="/web/js/album.js"></script>
+</body>
+</html>

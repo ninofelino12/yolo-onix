@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Labeling - YOLO Inventory</title>
+  <link rel="stylesheet" href="/web/css/pico.min.css">
+  <link rel="stylesheet" href="/web/css/app.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><strong>YOLO Inventory</strong></li></ul>
+      <ul>
+        <li><a href="/camera">Camera</a></li>
+        <li><a href="/album">Album</a></li>
+        <li><a href="/label" aria-current="page">Label</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Labeling YOLO</h1>
+    <p id="status" class="status" role="status"></p>
+
+    <div class="label-toolbar">
+      <label for="image-select">Foto</label>
+      <select id="image-select"></select>
+      <button id="auto-detect" type="button" class="secondary">Auto Detect</button>
+      <button id="clear-boxes" type="button" class="secondary danger">Hapus Semua Box</button>
+      <button id="save-labels" type="button">Simpan Label</button>
+    </div>
+
+    <div class="label-layout">
+      <div class="canvas-wrap">
+        <canvas id="label-canvas"></canvas>
+        <p class="muted">Seret untuk membuat box. Klik box untuk pilih, hapus dengan tombol. Ubah kelas di daftar.</p>
+      </div>
+      <div class="box-panel">
+        <h2>Box (<span id="box-count">0</span>)</h2>
+        <div id="box-list" class="box-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/web/js/common.js"></script>
+  <script src="/web/js/label.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Secrets
+.env
+.env.*
+
+# Runtime data
+data/
+*.db
+*.db-wal
+*.db-shm
+server.log
+/tmp/
+
+# Build artifacts
+*.exe
+*.test
+yolo-inventory
+yolo-inventory-server
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+"<rfl:parameter name="instructions">
+Gitignore untuk repo yolo-onix
