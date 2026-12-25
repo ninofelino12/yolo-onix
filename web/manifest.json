@@ -1,0 +1,16 @@
+{
+  "name": "YOLO Inventory",
+  "short_name": "YOLO Inv",
+  "description": "Aplikasi inventory lokal berbasis computer vision: foto, deteksi YOLO, crop objek, simpan lokal.",
+  "start_url": "/camera",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f7f8",
+  "theme_color": "#111111",
+  "icons": [
+    { "src": "/web/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/web/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/web/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

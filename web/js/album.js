@@ -27,13 +27,42 @@ async function loadAlbum() {
 
 function renderGrid(images) {
   grid.innerHTML = images.map((img) =>
-    '<button type="button" class="thumb" data-id="' + img.id + '">' +
+    '<div class="thumb" data-id="' + img.id + '">' +
       '<img src="' + escapeHtml(img.image_url) + '" alt="Foto ' + img.id + '" loading="lazy">' +
       '<span class="badge">' + img.object_count + " objek</span>" +
-    "</button>"
+      '<button type="button" class="thumb-del" data-del="' + img.id + '" aria-label="Hapus foto" title="Hapus">x</button>' +
+    "</div>"
   ).join("");
-  grid.querySelectorAll(".thumb").forEach((btn) => {
-    btn.addEventListener("click", () => openDetail(Number(btn.dataset.id)));
+
+  grid.querySelectorAll(".thumb").forEach((card) => {
+    card.addEventListener("click", (e) => {
+      if (e.target && e.target.classList && e.target.classList.contains("thumb-del")) return;
+      openDetail(Number(card.dataset.id));
+    });
+  });
+
+  grid.querySelectorAll(".thumb-del").forEach((btn) => {
+    btn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const id = Number(btn.dataset.del);
+      if (!confirm("Hapus foto #" + id + " beserta hasil deteksinya?")) return;
+      btn.disabled = true;
+      try {
+        const res = await fetch("/api/images/" + id, { method: "DELETE" });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        if (currentId === id) {
+          detail.hidden = true;
+          currentId = null;
+          currentDetections = [];
+        }
+        await loadAlbum();
+      } catch (err) {
+        setStatus(statusEl, "Gagal menghapus foto: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    });
   });
 }
 

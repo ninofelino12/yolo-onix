@@ -45,6 +45,26 @@
   margin-bottom: 1.5rem;
 }
 
+.thumb { position: relative; cursor: pointer; }
+.thumb-del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.65);
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+.thumb-del:hover { background: rgba(220,38,38,0.9); }
+
 .thumb {
   position: relative;
   padding: 0;

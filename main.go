@@ -61,6 +61,9 @@ func main() {
 
 	// Pages and static assets.
 	r.Static("/web", cfg.WebDir)
+	// PWA: manifest dan service worker di root agar scope mencakup semua halaman.
+	r.StaticFile("/manifest.json", filepath.Join(cfg.WebDir, "manifest.json"))
+	r.StaticFile("/sw.js", filepath.Join(cfg.WebDir, "sw.js"))
 	r.StaticFile("/camera", filepath.Join(cfg.WebDir, "camera.html"))
 	r.StaticFile("/album", filepath.Join(cfg.WebDir, "album.html"))
 	r.StaticFile("/label", filepath.Join(cfg.WebDir, "label.html"))
@@ -88,6 +91,7 @@ func main() {
 		api.PUT("/images/:id/labels", alb.SaveLabels)
 		api.GET("/training", tr.Data)
 		api.GET("/training/download", tr.Download)
+		api.GET("/dataset", tr.Dataset)
 		api.GET("/objects/:id/image", alb.ObjectImage)
 	}
 

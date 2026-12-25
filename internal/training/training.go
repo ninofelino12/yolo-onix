@@ -79,6 +79,78 @@ type classInfo struct {
 	Name string `json:"name"`
 }
 
+// datasetAnnotation is one box in the Dataset API format.
+type datasetAnnotation struct {
+	ClassID int       `json:"class_id"`
+	Label   string    `json:"label"`
+	Box2D   [4]float64 `json:"box_2d"`
+}
+
+// datasetImage is one image entry in the Dataset API format.
+type datasetImage struct {
+	ImageID     int64              `json:"image_id"`
+	ImageURL    string             `json:"image_url"`
+	Width       int                `json:"width"`
+	Height      int                `json:"height"`
+	Annotations []datasetAnnotation `json:"annotations"`
+}
+
+// Dataset handles GET /api/dataset: returns images + annotations in a format
+// ready to be consumed by Python training scripts (YOLO/PyTorch).
+func (h *Training) Dataset(c *gin.Context) {
+	images, err := h.DB.ListImages()
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	classes := make([]string, 0, 80)
+	for i := 0; i < 80; i++ {
+		classes = append(classes, cocoLabels[i])
+	}
+
+	data := make([]datasetImage, 0, len(images))
+	scheme := "http"
+	if c.Request.TLS != nil {
+		scheme = "https"
+	}
+	if p := c.GetHeader("X-Forwarded-Proto"); p != "" {
+		scheme = p
+	}
+	for _, img := range images {
+		dets, err := h.DB.ListDetections(img.ID)
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+		anns := make([]datasetAnnotation, 0, len(dets))
+		for _, d := range dets {
+			label := d.Label
+			if label == "" && d.ClassID >= 0 && d.ClassID < 80 {
+				label = cocoLabels[d.ClassID]
+			}
+			anns = append(anns, datasetAnnotation{
+				ClassID: d.ClassID,
+				Label:   label,
+				Box2D:   [4]float64{float64(d.XMin), float64(d.YMin), float64(d.XMax), float64(d.YMax)},
+			})
+		}
+		data = append(data, datasetImage{
+			ImageID:     img.ID,
+			ImageURL:    fmt.Sprintf("%s://%s/api/images/%d/file", scheme, c.Request.Host, img.ID),
+			Width:       img.Width,
+			Height:      img.Height,
+			Annotations: anns,
+		})
+	}
+
+	c.JSON(http.StatusOK, gin.H{
+		"dataset_name": "yolo_inventory",
+		"classes":       classes,
+		"data":          data,
+	})
+}
+
 // Data handles GET /api/training: returns all images + detections with
 // normalized YOLO boxes and ready-to-use label lines.
 func (h *Training) Data(c *gin.Context) {

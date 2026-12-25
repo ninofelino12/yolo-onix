@@ -1,5 +1,12 @@
 // Shared helpers for the camera and album pages.
 
+// Registrasi service worker (PWA).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
 function drawBoxes(canvas, img, detections) {
   const rect = img.getBoundingClientRect();
   const dpr = window.devicePixelRatio || 1;
